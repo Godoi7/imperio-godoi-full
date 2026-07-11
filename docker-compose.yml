@@ -1,0 +1,34 @@
+services:
+  imperio-godoi:
+    build:
+      context: .
+      args:
+        VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+    container_name: imperio-godoi
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - JWT_SECRET=${JWT_SECRET}
+      - OWNER_NAME=${OWNER_NAME}
+      - OWNER_EMAIL=${OWNER_EMAIL}
+      - OWNER_PASSWORD=${OWNER_PASSWORD}
+      - CLIENT_ORIGIN=${CLIENT_ORIGIN:-*}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - SMTP_FROM=${SMTP_FROM}
+      - OWNER_NOTIFY_EMAIL=${OWNER_NOTIFY_EMAIL}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - PIX_KEY=${PIX_KEY}
+      - PIX_RECEIVER_NAME=${PIX_RECEIVER_NAME}
+      - PIX_CITY=${PIX_CITY}
+    volumes:
+      # Guarda o banco de dados (db.json) fora do container, para não
+      # perder os dados quando a imagem for atualizada/reconstruída.
+      - imperio-godoi-data:/app/server/src/data
+
+volumes:
+  imperio-godoi-data:

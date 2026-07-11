@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   TOKENS DE DESIGN — cores, fontes e classes reaproveitadas
+   em todo o sistema. Tema escuro/dourado da barbearia.
+   ============================================================ */
+:root {
+  --bg: #141110;
+  --surface: #1c1815;
+  --surface-2: #221d19;
+  --border: #332c25;
+  --gold: #c9a15a;
+  --gold-dim: #8a7346;
+  --rust: #a6402f;
+  --green: #3f8f5f;
+  --text: #ede6da;
+  --text-dim: #9c9186;
+  --text-faint: #6b6459;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.bb-display {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.bb-brand {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.bb-body {
+  font-family: "Inter", sans-serif;
+}
+
+.bb-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.bb-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* Cartão em estilo "ticket de fila" usado nas listas */
+.ticket {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--bg);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ticket::before {
+  left: -8px;
+}
+.ticket::after {
+  right: -8px;
+}
+.ticket-dash {
+  border-left: 2px dashed var(--border);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.25s ease both;
+}
